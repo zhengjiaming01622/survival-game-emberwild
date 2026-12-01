@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余烬荒野 · Emberwild — 生存游戏</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="statusPanel">
+      <div class="barRow"><span class="barLabel">生命</span><div class="bar"><div id="hpFill" class="fill hp"></div></div><span id="hpText" class="barNum">100</span></div>
+      <div class="barRow"><span class="barLabel">饥饿</span><div class="bar"><div id="huFill" class="fill hu"></div></div><span id="huText" class="barNum">100</span></div>
+      <div id="dayLine"><span id="clockText">第 1 天 08:00</span><span id="phaseText" class="phase">白天</span></div>
+    </div>
+
+    <div id="objPanel"><span id="objText">白天：采集木材、石块和浆果</span><button id="muteBtn" type="button">音效：开</button></div>
+
+    <div id="prompt"></div>
+    <div id="banner"></div>
+    <div id="toasts"></div>
+
+    <div id="bottomBar">
+      <div id="hotbar">
+        <div class="slot" id="slot-wood"><span class="slotIcon">木</span><span class="slotName">木材</span><span class="slotCount" id="woodCount">0</span></div>
+        <div class="slot" id="slot-stone"><span class="slotIcon">石</span><span class="slotName">石块</span><span class="slotCount" id="stoneCount">0</span></div>
+        <div class="slot" id="slot-berry" title="点击吃掉"><span class="slotIcon">果</span><span class="slotName">浆果</span><span class="slotCount" id="berryCount">0</span></div>
+        <div class="slot" id="slot-kit" title="点击选择放置篝火"><span class="slotIcon">火</span><span class="slotName">篝火套件</span><span class="slotCount" id="kitCount">0</span></div>
+      </div>
+      <div id="buildRow">
+        <button id="craftKitBtn" type="button">制作篝火套件（5木+3石）</button>
+        <button id="buildCampfireBtn" type="button">放置篝火 [1]</button>
+        <button id="buildWallBtn" type="button">放置木墙（4木）[2]</button>
+        <span id="buildHint">按 B 取消建造</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="startOverlay" class="overlay">
+    <div class="panel">
+      <h1>余烬荒野 <span class="en">Emberwild</span></h1>
+      <p class="sub">2D 俯视生存游戏 · 白天采集，黄昏建造，夜晚守住篝火</p>
+      <ul class="controls">
+        <li><b>WASD / 方向键</b> —— 移动</li>
+        <li><b>按住 E</b> —— 采集树木 / 石块 / 浆果（靠近篝火按 E 点燃）</li>
+        <li><b>F</b> —— 吃浆果恢复饥饿</li>
+        <li><b>B / 1 / 2</b> —— 建造：篝火需要套件（5木+3石制作），木墙需要 4木</li>
+        <li><b>鼠标</b> —— 点击选择建筑位置</li>
+        <li><b>M</b> —— 静音</li>
+      </ul>
+      <p class="tip">野狼在黄昏出现、夜里逼近。待在篝火光圈里是安全的——但篝火会烧掉木材，记得囤货。活过天数越多，狼群越大。</p>
+      <button id="startBtn" type="button">开始游戏</button>
+    </div>
+  </div>
+
+  <div id="overOverlay" class="overlay hidden">
+    <div class="panel">
+      <h1>你倒在了荒野里</h1>
+      <p id="overStats" class="sub"></p>
+      <button id="restartBtn" type="button">再活一次</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
